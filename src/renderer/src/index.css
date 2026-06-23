@@ -1,0 +1,62 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: transparent;
+  overflow: hidden;
+  font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  color: #e8eaed;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Let the desktop / vibrancy show through the React Flow canvas */
+.react-flow,
+.react-flow__renderer,
+.react-flow__pane {
+  background: transparent !important;
+}
+.react-flow__attribution {
+  display: none !important;
+}
+
+/* xterm fills its card body and stays transparent over the glass */
+.xterm {
+  height: 100% !important;
+  padding: 0;
+}
+.xterm .xterm-viewport {
+  background: transparent !important;
+  overflow-y: auto;
+}
+.xterm .xterm-viewport::-webkit-scrollbar {
+  width: 8px;
+}
+.xterm .xterm-viewport::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 4px;
+}
+
+/* Delight: a freshly-drawn link pulses along its line. */
+@keyframes basketEdgeFlash {
+  0% {
+    stroke-width: 6;
+    opacity: 1;
+    filter: drop-shadow(0 0 12px rgba(125, 211, 252, 0.95));
+  }
+  100% {
+    stroke-width: 2.5;
+    opacity: 0.9;
+    filter: drop-shadow(0 0 4px rgba(125, 211, 252, 0.6));
+  }
+}
+.react-flow__edge.edge-flash .react-flow__edge-path {
+  animation: basketEdgeFlash 0.9s ease-out;
+}
